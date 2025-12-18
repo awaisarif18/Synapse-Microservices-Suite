@@ -1,0 +1,18 @@
+// protos/image.proto
+syntax = "proto3";
+
+package image;
+
+service ImageClassifier {
+  rpc UploadImage (ImageRequest) returns (ImageResponse);
+}
+
+message ImageRequest {
+  string filename = 1;
+  bytes imageData = 2;
+}
+
+message ImageResponse {
+  string label = 1;
+  float confidence = 2;
+}

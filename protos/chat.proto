@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package chat;
+
+// 1. Translation Service Definition
+service TranslationService {
+  rpc TranslateText (TextRequest) returns (TextResponse);
+}
+
+// 2. Audio Service Definition
+service AudioService {
+  rpc ProcessAudio (AudioRequest) returns (AudioResponse);
+}
+
+// Messages
+message TextRequest {
+  string text = 1;
+  string targetLanguage = 2;
+}
+
+message TextResponse {
+  string originalText = 1;
+  string translatedText = 2;
+  string language = 3;
+}
+
+message AudioRequest {
+  string filename = 1;
+  bytes audioData = 2;
+}
+
+message AudioResponse {
+  string message = 1;
+  int32 sizeBytes = 2;
+  bytes processedAudioData = 3;
+}
